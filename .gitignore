@@ -1,10 +1,63 @@
-# Local secrets for the contact Worker. Never commit real credentials.
-.dev.vars
-.dev.vars.*
-!.dev.vars.example
-.env
-.env.*
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-# Tooling output
-node_modules/
-.wrangler/
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+/playwright-report/
+/test-results/
+/blob-report/
+/screenshots/
+/.phase1/
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+/.aws/
+/.ssh/
+/.credentials/
+.dev.vars*
+.npmrc
+
+# debug
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# tool caches
+/.cache/
+/.wrangler/
+/.turbo/
+/.swc/
+.eslintcache

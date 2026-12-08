@@ -1,0 +1,22 @@
+# Cloudflare Pages response headers for static assets (https://developers.cloudflare.com/pages/configuration/headers/).
+# They do not apply to Pages Functions; relay/lead-relay.mjs sets its own headers.
+# CSP: Next.js static export inlines scripts, so script-src needs 'unsafe-inline' (a hash-based policy is a later
+# hardening step). Turnstile needs challenges.cloudflare.com for scripts and frames.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+
+# Keep the Cloudflare test address out of search results; the real domain is unaffected.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
